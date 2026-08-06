@@ -22,7 +22,7 @@ export default function App() {
     checkAuth();
   }, [checkAuth]);
 
-  // Fetch combined dashboard payload dynamically via TanStack Query
+  // Fetch combined dashboard payload dynamically
   const { data: dashboardRes, refetch, isLoading: isDashLoading } = useQuery({
     queryKey: ['dashboard'],
     queryFn: () => api.getDashboard(),
@@ -30,7 +30,6 @@ export default function App() {
   });
 
   const handleTourStart = () => {
-    // Refresh states and run guided tour overlays
     refetch();
     setStep('LANDING');
     startGuidedTour(() => {
@@ -45,16 +44,17 @@ export default function App() {
 
   if (isAuthLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#0D0D12]">
+      <div className="flex items-center justify-center min-h-screen bg-[#12121c]">
+        <div className="scanlines"></div>
         <div className="flex flex-col items-center gap-3">
-          <span className="h-8 w-8 rounded-full border-2 border-brand-gold border-t-transparent animate-spin"></span>
-          <span className="font-mono text-xs text-brand-gold/60">Opening Royal scrolls...</span>
+          <span className="h-8 w-8 rounded-full border-4 border-brand-gold border-t-transparent animate-spin"></span>
+          <span className="font-mono text-xs text-brand-gold/60">Opening scrolls...</span>
         </div>
       </div>
     );
   }
 
-  // 1. Unauthenticated Onboarding
+  // 1. Unauthenticated Onboarding / Login wizard
   if (!isAuthenticated) {
     return (
       <OnboardingWizard
@@ -68,27 +68,29 @@ export default function App() {
   const isPending = isDashLoading || !dash;
 
   return (
-    <div className="min-h-screen bg-brand-obsidian text-brand-ivory font-sans flex flex-col">
-      {/* Royal Sticky Header */}
-      <header className="gold-border border-x-0 border-t-0 bg-brand-slate/40 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-brand-obsidian text-brand-ivory font-sans flex flex-col relative">
+      <div className="scanlines"></div>
+
+      {/* Royal Retro Header */}
+      <header className="border-b-4 border-black bg-brand-slate sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="text-xl">🏰</span>
-          <h1 className="text-xl font-extrabold text-brand-gold font-display text-glow">KOSH</h1>
+          <h1 className="text-sm font-display font-extrabold text-brand-gold text-glow">KOSH</h1>
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right hidden sm:block">
-            <p className="text-xs text-brand-gold font-mono font-bold">{user?.username}</p>
-            <p className="text-[10px] text-brand-ivory/60 font-display">{user?.kingdomName}</p>
+            <p className="text-[10px] text-brand-gold font-display font-bold uppercase">{user?.username}</p>
+            <p className="text-[9px] text-brand-ivory/60 font-mono mt-0.5">{user?.kingdomName}</p>
           </div>
           <button
             onClick={handleTourStart}
-            className="gold-border bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold transition-royal text-[10px] font-mono px-3 py-1.5 rounded-full"
+            className="pixel-btn-gold py-1 px-3 text-[8px]"
           >
-            Show Guide ⚔️
+            Show Guide ⚔
           </button>
           <button
             onClick={logout}
-            className="gold-border bg-brand-slate hover:bg-red-950/20 hover:border-red-500/40 text-brand-ivory hover:text-red-400 transition-royal px-4 py-1.5 rounded-full text-xs font-mono"
+            className="pixel-btn py-1 px-3 text-[8px]"
           >
             Leave Realm
           </button>
@@ -99,7 +101,7 @@ export default function App() {
       {isPending ? (
         <div className="flex-grow flex items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <span className="h-8 w-8 rounded-full border-2 border-brand-gold border-t-transparent animate-spin"></span>
+            <span className="h-8 w-8 rounded-full border-4 border-brand-gold border-t-transparent animate-spin"></span>
             <span className="font-mono text-xs text-brand-gold/60">Harvesting data columns...</span>
           </div>
         </div>
@@ -113,19 +115,19 @@ export default function App() {
               tier={dash.user.tier}
             />
 
-            {/* Quick Metrics display */}
-            <div className="gold-border bg-[#14141d]/80 rounded-xl p-4 grid grid-cols-3 gap-2 font-mono text-center">
-              <div className="flex flex-col p-2 bg-brand-obsidian/40 rounded-lg">
-                <span className="text-[9px] text-brand-gold opacity-80 uppercase">Gold</span>
-                <span className="text-sm font-bold text-brand-ivory mt-1">🪙{dash.user.coins}</span>
+            {/* Quick Metrics Display */}
+            <div className="retro-box bg-brand-slate p-4 grid grid-cols-3 gap-2 text-center">
+              <div className="flex flex-col p-2 border-2 border-black bg-brand-obsidian">
+                <span className="text-[7px] font-display text-brand-gold font-bold">GOLD</span>
+                <span className="text-sm font-mono font-bold text-brand-ivory mt-1">🪙{dash.user.coins}</span>
               </div>
-              <div className="flex flex-col p-2 bg-brand-obsidian/40 rounded-lg">
-                <span className="text-[9px] text-brand-gold opacity-80 uppercase">XP</span>
-                <span className="text-sm font-bold text-brand-ivory mt-1">{dash.user.xp}</span>
+              <div className="flex flex-col p-2 border-2 border-black bg-brand-obsidian">
+                <span className="text-[7px] font-display text-brand-gold font-bold">XP</span>
+                <span className="text-sm font-mono font-bold text-brand-ivory mt-1">{dash.user.xp}</span>
               </div>
-              <div className="flex flex-col p-2 bg-brand-obsidian/40 rounded-lg">
-                <span className="text-[9px] text-brand-gold opacity-80 uppercase">Balance</span>
-                <span className={`text-sm font-bold mt-1 ${dash.monthlySummary.balance >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+              <div className="flex flex-col p-2 border-2 border-black bg-brand-obsidian">
+                <span className="text-[7px] font-display text-brand-gold font-bold">BALANCE</span>
+                <span className={`text-sm font-mono font-bold mt-1 ${dash.monthlySummary.balance >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                   🪙{dash.monthlySummary.balance}
                 </span>
               </div>
@@ -164,7 +166,7 @@ export default function App() {
       )}
 
       {/* Royal Footer status bar */}
-      <footer className="gold-border border-x-0 border-b-0 py-3 px-6 text-center text-[10px] font-mono opacity-50 bg-brand-obsidian">
+      <footer className="border-t-4 border-black py-3 px-6 text-center text-[8px] font-mono opacity-50 bg-brand-obsidian">
         <span>© 2026 KOSH. Build Your Kingdom, Master Your Money. Handcrafted by Team Nankhatai.</span>
       </footer>
     </div>

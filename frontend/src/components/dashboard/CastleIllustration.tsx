@@ -10,137 +10,139 @@ export default function CastleIllustration({ score, streak, tier }: CastleIllust
   // Determine Visual Tier based on Prosperity Score
   let theme = 'standard'; // standard, threat, majestic, imperial
   let statusText = 'Stable';
-  let bannerColor = '#C9A84C'; // Gold
-  let skyColor = 'from-[#14141d] to-[#0D0D12]';
+  let bannerColor = '#E2B13C'; // Gold
+  let skyColor = 'bg-[#181824]';
 
   if (score < 50) {
     theme = 'threat';
-    statusText = 'Under Economic Threat ⛈️';
-    bannerColor = '#E63B2E'; // Signal Red
-    skyColor = 'from-[#1c0d0d] to-[#0D0D12]';
+    statusText = 'Threat ⛈️';
+    bannerColor = '#d94545'; // Brick Red
+    skyColor = 'bg-[#2a1717]';
   } else if (score >= 90) {
     theme = 'imperial';
-    statusText = 'Imperial Splendor 🌟';
-    bannerColor = '#C9A84C';
-    skyColor = 'from-[#1a1c12] to-[#0D0D12]';
+    statusText = 'Imperial 🌟';
+    skyColor = 'bg-[#1c2418]';
   } else if (score >= 75) {
     theme = 'majestic';
-    statusText = 'Majestic Keep 🏰';
-    bannerColor = '#4CAF50'; // Emerald
-    skyColor = 'from-[#121c17] to-[#0D0D12]';
+    statusText = 'Majestic 🏰';
+    bannerColor = '#3a78c4'; // Mana Blue
+    skyColor = 'bg-[#18212e]';
   } else {
-    statusText = 'Flourishing Village 🏡';
+    statusText = 'Flourishing 🏡';
   }
 
-  // Generate banners, decorations based on Streak
   const hasFlags = streak >= 3;
   const hasGardens = streak >= 5;
 
   return (
-    <div className={`relative w-full h-[220px] rounded-xl overflow-hidden bg-gradient-to-b ${skyColor} gold-border p-4 flex flex-col justify-between`}>
-      {/* Background Starry Particles */}
-      <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/30 via-transparent to-transparent pointer-events-none"></div>
-
-      {/* Cloud overlay for Threat Theme */}
+    <div className={`retro-box ${skyColor} p-4 flex flex-col justify-between h-[230px] overflow-hidden`}>
+      {/* Stars or rain effects */}
       {theme === 'threat' && (
-        <div className="absolute top-2 inset-x-0 flex justify-around opacity-40">
-          <span className="text-xl animate-pulse">☁️</span>
-          <span className="text-2xl animate-pulse delay-700">☁️</span>
-          <span className="text-xl animate-pulse delay-1000">⛈️</span>
+        <div className="absolute inset-0 pointer-events-none opacity-30 select-none">
+          <div className="text-[10px] animate-bounce absolute top-2 left-6">⛈️</div>
+          <div className="text-[10px] animate-bounce absolute top-4 left-32">⚡</div>
+          <div className="text-[10px] animate-bounce absolute top-2 right-12">⛈️</div>
         </div>
       )}
 
-      {/* Status Badges */}
+      {/* Header details */}
       <div className="flex justify-between items-start z-10">
         <div>
-          <span className="text-[10px] uppercase font-mono tracking-widest text-brand-gold opacity-80">Kingdom Status</span>
-          <h4 className="text-sm font-bold text-brand-ivory font-display">{statusText}</h4>
+          <span className="text-[8px] font-display uppercase tracking-wider text-brand-gold opacity-80">Realm Status</span>
+          <h4 className="text-[10px] font-display font-bold text-brand-ivory mt-1">{statusText}</h4>
         </div>
-        <div className="bg-brand-obsidian/75 gold-border px-3 py-1 rounded-full flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full pulse-indicator" style={{ backgroundColor: bannerColor }}></span>
-          <span className="text-[10px] font-mono font-bold text-brand-gold">{tier}</span>
+        <div className="border-4 border-black bg-brand-obsidian px-2.5 py-0.5 flex items-center gap-1.5">
+          <span className="h-2 w-2 bg-brand-gold inline-block"></span>
+          <span className="text-[8px] font-display font-bold text-brand-gold">{tier}</span>
         </div>
       </div>
 
-      {/* Dynamic Vector SVG Castle Keep */}
+      {/* 8-bit Blocky pixelated keep SVG */}
       <div className="w-full flex justify-center items-end relative h-[120px]">
-        <svg viewBox="0 0 200 100" className="w-[180px] h-[90px] drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
-          {/* Base Ground */}
-          <rect x="10" y="85" width="180" height="15" rx="5" fill="#2A2A35" />
+        <svg viewBox="0 0 200 100" className="w-[180px] h-[90px] select-none">
+          {/* Ground */}
+          <rect x="0" y="85" width="200" height="15" fill="#000000" />
+          <rect x="5" y="87" width="190" height="5" fill="#4d4d60" />
+
+          {/* Main Vault Block Keep */}
+          <rect x="50" y="45" width="100" height="40" fill="#6d6d80" stroke="#000000" strokeWidth="4" />
           
-          {/* Main Vault Walls */}
-          <rect x="50" y="45" width="100" height="40" fill="#3D3D4D" />
-          
-          {/* Wall Battlements */}
-          <rect x="55" y="40" width="10" height="8" fill="#2A2A35" />
-          <rect x="75" y="40" width="10" height="8" fill="#2A2A35" />
-          <rect x="95" y="40" width="10" height="8" fill="#2A2A35" />
-          <rect x="115" y="40" width="10" height="8" fill="#2A2A35" />
-          <rect x="135" y="40" width="10" height="8" fill="#2A2A35" />
+          {/* Main Keep Bricks detail */}
+          <rect x="56" y="52" width="12" height="6" fill="#4d4d60" />
+          <rect x="80" y="65" width="12" height="6" fill="#4d4d60" />
+          <rect x="120" y="55" width="12" height="6" fill="#4d4d60" />
+          <rect x="132" y="70" width="12" height="6" fill="#4d4d60" />
+
+          {/* Battlements */}
+          <rect x="52" y="38" width="14" height="8" fill="#4d4d60" stroke="#000000" strokeWidth="3" />
+          <rect x="74" y="38" width="14" height="8" fill="#4d4d60" stroke="#000000" strokeWidth="3" />
+          <rect x="96" y="38" width="14" height="8" fill="#4d4d60" stroke="#000000" strokeWidth="3" />
+          <rect x="118" y="38" width="14" height="8" fill="#4d4d60" stroke="#000000" strokeWidth="3" />
+          <rect x="134" y="38" width="14" height="8" fill="#4d4d60" stroke="#000000" strokeWidth="3" />
 
           {/* Main Gate */}
-          <path d="M 90 85 L 90 65 A 10 10 0 0 1 110 65 L 110 85 Z" fill={theme === 'threat' ? '#1c0d0d' : '#C9A84C'} />
+          <rect x="88" y="65" width="24" height="20" fill="#000000" />
+          <rect x="92" y="65" width="16" height="20" fill={theme === 'threat' ? '#3d0d0d' : '#8f3d3d'} stroke="#000000" strokeWidth="2" />
 
           {/* Left Tower */}
-          <rect x="35" y="25" width="20" height="60" fill="#2A2A35" />
-          <polygon points="30,25 45,5 60,25" fill={bannerColor} />
-          
-          {/* Right Tower */}
-          <rect x="145" y="25" width="20" height="60" fill="#2A2A35" />
-          <polygon points="140,25 155,5 170,25" fill={bannerColor} />
+          <rect x="25" y="25" width="25" height="60" fill="#4d4d60" stroke="#000000" strokeWidth="4" />
+          {/* Triangular Roof styled blocky */}
+          <rect x="30" y="17" width="15" height="8" fill={bannerColor} stroke="#000000" strokeWidth="3" />
+          <rect x="34" y="9" width="7" height="8" fill={bannerColor} stroke="#000000" strokeWidth="3" />
 
-          {/* Majestic Tier Extras: Central Spire */}
+          {/* Right Tower */}
+          <rect x="150" y="25" width="25" height="60" fill="#4d4d60" stroke="#000000" strokeWidth="4" />
+          {/* Triangular Roof styled blocky */}
+          <rect x="155" y="17" width="15" height="8" fill={bannerColor} stroke="#000000" strokeWidth="3" />
+          <rect x="159" y="9" width="7" height="8" fill={bannerColor} stroke="#000000" strokeWidth="3" />
+
+          {/* Spire / Imperial extras */}
           {(theme === 'majestic' || theme === 'imperial') && (
             <>
-              <rect x="90" y="20" width="20" height="25" fill="#4B4B5B" />
-              <polygon points="85,20 100,0 115,20" fill="#C9A84C" />
+              <rect x="85" y="20" width="30" height="25" fill="#6d6d80" stroke="#000000" strokeWidth="4" />
+              <rect x="92" y="12" width="16" height="8" fill="#E2B13C" stroke="#000000" strokeWidth="3" />
+              <rect x="96" y="4" width="8" height="8" fill="#E2B13C" stroke="#000000" strokeWidth="3" />
             </>
           )}
 
-          {/* Imperial Tier Extras: Guard towers and flags */}
-          {theme === 'imperial' && (
-            <>
-              <circle cx="100" cy="40" r="10" fill="none" stroke="#C9A84C" strokeWidth="1.5" />
-              <rect x="70" y="55" width="8" height="15" fill="#C9A84C" />
-              <rect x="122" y="55" width="8" height="15" fill="#C9A84C" />
-            </>
-          )}
-
-          {/* Banners & Flags (Streak triggered) */}
+          {/* Flag indicator (Streaks triggered) */}
           {hasFlags && (
             <>
-              <line x1="45" y1="5" x2="45" y2="15" stroke="#FAF8F5" strokeWidth="1" />
-              <polygon points="45,5 58,9 45,13" fill="#C9A84C" />
-              <line x1="155" y1="5" x2="155" y2="15" stroke="#FAF8F5" strokeWidth="1" />
-              <polygon points="155,5 168,9 155,13" fill="#C9A84C" />
+              {/* Left Tower Flag */}
+              <line x1="37" y1="9" x2="37" y2="1" stroke="#000000" strokeWidth="2" />
+              <rect x="37" y="1" width="10" height="5" fill="#E2B13C" stroke="#000000" strokeWidth="1.5" />
+              
+              {/* Right Tower Flag */}
+              <line x1="162" y1="9" x2="162" y2="1" stroke="#000000" strokeWidth="2" />
+              <rect x="162" y="1" width="10" height="5" fill="#E2B13C" stroke="#000000" strokeWidth="1.5" />
             </>
           )}
         </svg>
 
-        {/* Streak Flame indicator */}
+        {/* Streak Fire block */}
         {streak > 0 && (
           <motion.div
-            animate={{ scale: [1, 1.15, 1], y: [0, -3, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-            className="absolute top-1/2 left-[48%] -translate-x-1/2 text-lg drop-shadow-[0_0_8px_#C9A84C]"
+            animate={{ y: [0, -4, 0] }}
+            transition={{ repeat: Infinity, duration: 1, ease: 'easeInOut' }}
+            className="absolute top-[40%] left-[49%] -translate-x-1/2 text-sm select-none"
           >
             🔥
           </motion.div>
         )}
 
-        {/* Garden Banners decoration */}
+        {/* Garden plants (Streak triggered) */}
         {hasGardens && (
-          <div className="absolute bottom-1 inset-x-8 flex justify-between pointer-events-none opacity-80 text-xs">
+          <div className="absolute bottom-1 inset-x-8 flex justify-between text-[10px] select-none opacity-80">
             <span>🌿</span>
             <span>🌿</span>
           </div>
         )}
       </div>
 
-      {/* Footer Info details */}
-      <div className="flex justify-between items-center z-10 text-[10px] font-mono opacity-70">
-        <span>Streak: {streak} days</span>
-        <span className="text-brand-gold font-bold">Prosperity: {score}/100</span>
+      {/* Footer statistics */}
+      <div className="flex justify-between items-center z-10 text-[8px] font-display">
+        <span>STREAK: {streak} DAYS</span>
+        <span className="text-brand-gold">PROSPERITY: {score}/100</span>
       </div>
     </div>
   );

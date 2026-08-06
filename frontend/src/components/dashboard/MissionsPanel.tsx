@@ -25,13 +25,13 @@ export default function MissionsPanel({ missions, onClaim }: MissionsPanelProps)
   const activeMissions = missions.filter((m) => m.status === 'ACTIVE' || m.status === 'COMPLETED');
 
   return (
-    <div id="tour-scrolls" className="gold-border bg-[#14141d]/80 rounded-xl p-5 flex flex-col justify-between flex-1">
+    <div className="retro-box bg-brand-slate p-5 flex flex-col justify-between">
       <div>
-        <h3 className="text-sm font-bold text-brand-gold font-display uppercase tracking-wider mb-4">Royal Missions (Scrolls)</h3>
+        <h3 className="text-[10px] font-display font-bold text-brand-gold uppercase tracking-wider mb-4">Royal Quests (Scrolls)</h3>
 
         <div className="space-y-3 max-h-[220px] overflow-y-auto pr-1">
           {activeMissions.length === 0 ? (
-            <p className="text-[10px] text-brand-ivory/40 font-mono py-8 text-center">
+            <p className="text-[9px] text-brand-ivory/40 font-mono py-8 text-center">
               No active mission scrolls. Stay tuned, Monarch!
             </p>
           ) : (
@@ -40,19 +40,19 @@ export default function MissionsPanel({ missions, onClaim }: MissionsPanelProps)
               return (
                 <div
                   key={m.id}
-                  className={`gold-border p-3 rounded-lg flex items-center justify-between transition-royal ${
+                  className={`border-4 border-black p-3 flex items-center justify-between transition-royal ${
                     isCompleted
-                      ? 'bg-amber-950/10 border-amber-500/40'
-                      : 'bg-brand-obsidian/40 border-brand-slate/40'
+                      ? 'bg-amber-950/20 border-brand-gold'
+                      : 'bg-brand-obsidian'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <Scroll className={`h-5 w-5 mt-0.5 ${isCompleted ? 'text-brand-gold' : 'text-brand-ivory/50'}`} />
+                    <Scroll className={`h-4 w-4 mt-0.5 ${isCompleted ? 'text-brand-gold' : 'text-brand-ivory/50'}`} />
                     <div>
-                      <p className="text-xs font-bold text-brand-ivory font-mono">
+                      <p className="text-[10px] font-bold text-brand-ivory font-mono">
                         {m.title}
                       </p>
-                      <p className="text-[10px] text-brand-ivory/60 mt-0.5 leading-relaxed">
+                      <p className="text-[9px] text-brand-ivory/60 mt-0.5 leading-relaxed">
                         {m.description}
                       </p>
                       <div className="flex items-center gap-2 mt-1.5 font-mono text-[9px] text-brand-gold font-bold">
@@ -67,14 +67,14 @@ export default function MissionsPanel({ missions, onClaim }: MissionsPanelProps)
                       <button
                         onClick={() => handleClaim(m.id)}
                         disabled={claimingId === m.id}
-                        className="gold-border gold-glow bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold text-[10px] px-3 py-1 rounded-full flex items-center gap-1"
+                        className="pixel-btn-gold py-1 px-2.5 text-[8px]"
                       >
-                        <Award className="h-3 w-3" />
-                        {claimingId === m.id ? 'Claiming...' : 'Claim Gold'}
+                        <Award className="inline h-3 w-3 mr-0.5" />
+                        {claimingId === m.id ? 'Claiming...' : 'Claim'}
                       </button>
                     ) : (
-                      <div className="flex items-center gap-1 text-[10px] font-mono text-brand-ivory/40">
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand-gold/60 pulse-indicator"></span>
+                      <div className="flex items-center gap-1 text-[8px] font-mono text-brand-ivory/40">
+                        <span className="h-1.5 w-1.5 bg-brand-gold inline-block"></span>
                         <span>Active</span>
                       </div>
                     )}

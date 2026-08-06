@@ -31,16 +31,23 @@ interface OnboardingWizardProps {
 export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: OnboardingWizardProps) {
   const { step, data, setStep, updateData } = useOnboardingStore();
   const registerKingdom = useAuthStore((state) => state.registerKingdom);
+  const loginUser = useAuthStore((state) => state.login);
   const authError = useAuthStore((state) => state.error);
   const authLoading = useAuthStore((state) => state.isLoading);
   
   const [submitting, setSubmitting] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
 
-  // local state helpers for inputs
+  // Sign up inputs
   const [email, setEmail] = useState(data.email);
   const [username, setUsername] = useState(data.username);
   const [password, setPassword] = useState(data.password || '');
+
+  // Log in inputs
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+
+  // Kingdom configuration inputs
   const [kingdomName, setKingdomName] = useState(data.kingdomName);
   const [avatarId, setAvatarId] = useState(data.avatarId);
   const [monthlyIncome, setMonthlyIncome] = useState(data.monthlyIncome || '');
@@ -125,7 +132,6 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
     setSubmitting(true);
     setValidationError(null);
     try {
-      // Package onboarding bundle
       const onboardingBundle = {
         email,
         username,
@@ -149,16 +155,32 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
     }
   };
 
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setValidationError(null);
+    if (!loginEmail || !loginPassword) {
+      setValidationError('Enter email and password scroll details.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await loginUser({ email: loginEmail, password: loginPassword });
+    } catch (err: any) {
+      setValidationError(err.message || 'Verification failed. Credentials invalid.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const slideVariants = {
-    enter: { x: 100, opacity: 0 },
-    center: { x: 0, opacity: 1, transition: { duration: 0.3 } },
-    exit: { x: -100, opacity: 0, transition: { duration: 0.2 } }
+    enter: { y: 30, opacity: 0 },
+    center: { y: 0, opacity: 1, transition: { duration: 0.25, ease: 'easeOut' } },
+    exit: { y: -30, opacity: 0, transition: { duration: 0.2 } }
   };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-brand-obsidian p-4 font-sans select-none overflow-hidden relative">
-      {/* Background radial gold glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-gold opacity-5 blur-[150px] pointer-events-none rounded-full"></div>
+      <div className="scanlines"></div>
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -167,80 +189,144 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           initial="enter"
           animate="center"
           exit="exit"
-          className="gold-border gold-glow bg-[#14141d]/90 rounded-2xl max-w-lg w-full p-8 relative flex flex-col justify-between min-h-[480px]"
+          className="retro-box bg-brand-slate max-w-lg w-full p-8 relative flex flex-col justify-between min-h-[490px]"
         >
           {/* 1. Landing Screen */}
           {step === 'LANDING' && (
             <div className="flex flex-col items-center justify-center text-center my-auto">
-              <div className="gold-border p-4 rounded-full bg-brand-obsidian/60 mb-6">
-                <Crown className="h-12 w-12 text-brand-gold animate-bounce" />
+              <div className="border-4 border-black p-3 bg-brand-obsidian mb-4">
+                <Crown className="h-10 w-10 text-brand-gold animate-bounce" />
               </div>
-              <h1 className="text-4xl font-extrabold text-brand-gold text-glow leading-tight mb-2">KOSH</h1>
-              <h2 className="text-xl font-bold tracking-widest text-brand-ivory opacity-90 mb-4 font-display">
+              <h1 className="text-3xl font-extrabold text-brand-gold leading-tight mb-2 tracking-widest text-glow">KOSH</h1>
+              <h2 className="text-[10px] tracking-wider text-brand-ivory opacity-90 mb-6 font-display">
                 BUILD YOUR KINGDOM. MASTER YOUR MONEY.
               </h2>
-              <p className="text-sm text-brand-ivory/70 leading-relaxed mb-8">
-                Welcome, traveler. Embark on an epic journey where logging expenses strengthens your castle, setting budgets raises treasury walls, and saving gold fulfills legendary quests.
+              <p className="text-xs text-brand-ivory/70 leading-relaxed mb-8 max-w-sm">
+                Welcome, Sovereign. Embark on a retro RPG fantasy where writing expenses grows your castle, setting budgets defends the land, and saving gold unlocks legendary vaults.
               </p>
-              <button
-                onClick={() => setStep('ACCOUNT')}
-                className="gold-border gold-glow bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold py-3 px-8 rounded-full flex items-center gap-2"
-              >
-                Claim Your Throne <ArrowRight className="h-4 w-4" />
-              </button>
+              
+              <div className="flex flex-col gap-3 w-full max-w-xs">
+                <button
+                  onClick={() => setStep('ACCOUNT')}
+                  className="pixel-btn-gold py-2.5 px-4 w-full"
+                >
+                  NEW GAME (CLAIM THRONE)
+                </button>
+                <button
+                  onClick={() => setStep('LOGIN')}
+                  className="pixel-btn py-2.5 px-4 w-full"
+                >
+                  RESTORE SAVE (LOG IN)
+                </button>
+              </div>
             </div>
+          )}
+
+          {/* LOGIN Screen */}
+          {step === 'LOGIN' && (
+            <form onSubmit={handleLogin} className="flex flex-col h-full justify-between flex-1">
+              <div>
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Load Saved Realm</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-6">Insure your credentials match the scrolls.</p>
+                
+                <div className="space-y-4">
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-brand-gold/60" />
+                    <input
+                      type="email"
+                      placeholder="Enter Email Address"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      className="pixel-input w-full pl-11 text-xs"
+                      required
+                    />
+                  </div>
+                  <div className="relative">
+                    <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-brand-gold/60" />
+                    <input
+                      type="password"
+                      placeholder="Enter Cipher Password"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="pixel-input w-full pl-11 text-xs"
+                      required
+                    />
+                  </div>
+                </div>
+
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
+                {authError && <p className="text-[10px] text-red-400 mt-4 font-mono">{authError}</p>}
+              </div>
+
+              <div className="flex justify-between items-center mt-8">
+                <button
+                  type="button"
+                  onClick={() => prevStep('LANDING')}
+                  className="pixel-btn py-1.5 px-3 flex items-center gap-1"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" /> Back
+                </button>
+                <button
+                  type="submit"
+                  disabled={authLoading || submitting}
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1 disabled:opacity-50"
+                >
+                  {authLoading || submitting ? 'Loading...' : 'Enter Keep 🏰'}
+                </button>
+              </div>
+            </form>
           )}
 
           {/* 2. Account Screen */}
           {step === 'ACCOUNT' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">Monarch Registration</h3>
-                <p className="text-xs text-brand-ivory/60 mb-6">Forge your account credentials to secure your royal ledger.</p>
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Monarch Registry</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-6">Forge your account credentials to secure your royal scrolls.</p>
                 
                 <div className="space-y-4">
                   <div className="relative">
-                    <User className="absolute left-3 top-3 h-5 w-5 text-brand-gold/60" />
+                    <User className="absolute left-3.5 top-3.5 h-4 w-4 text-brand-gold/60" />
                     <input
                       type="text"
-                      placeholder="Monarch Username (e.g. Ayush)"
+                      placeholder="Username (e.g. Ayush)"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-sm"
+                      className="pixel-input w-full pl-11 text-xs"
                     />
                   </div>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 h-5 w-5 text-brand-gold/60" />
+                    <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-brand-gold/60" />
                     <input
                       type="email"
                       placeholder="Email Address"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-sm"
+                      className="pixel-input w-full pl-11 text-xs"
                     />
                   </div>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-5 w-5 text-brand-gold/60" />
+                    <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-brand-gold/60" />
                     <input
                       type="password"
                       placeholder="Cipher Password (min 6 chars)"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-sm"
+                      className="pixel-input w-full pl-11 text-xs"
                     />
                   </div>
                 </div>
 
-                {validationError && <p className="text-xs text-red-400 mt-4 font-mono">{validationError}</p>}
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('LANDING')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('LANDING')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => nextStep('ACCOUNT', 'NAME_KINGDOM')}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1"
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  Next <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -250,27 +336,27 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {step === 'NAME_KINGDOM' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">Name Your Realm</h3>
-                <p className="text-xs text-brand-ivory/60 mb-8">What shall historians call the land you plan to build?</p>
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Name Your Realm</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-8">What shall historians call the land you plan to build?</p>
                 
                 <input
                   type="text"
-                  placeholder="e.g. Nankhatai Empire, Goldcrest Valley"
+                  placeholder="e.g. Nankhatai Empire"
                   value={kingdomName}
                   onChange={(e) => setKingdomName(e.target.value)}
-                  className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 px-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-base text-center font-display"
+                  className="pixel-input w-full text-center text-sm font-display"
                 />
 
-                {validationError && <p className="text-xs text-red-400 mt-4 font-mono">{validationError}</p>}
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('ACCOUNT')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('ACCOUNT')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => nextStep('NAME_KINGDOM', 'AVATAR')}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1"
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  Next <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -280,8 +366,8 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {step === 'AVATAR' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">Choose Avatar Character</h3>
-                <p className="text-xs text-brand-ivory/60 mb-6">Select your character card to represent you in the realm.</p>
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Choose Avatar</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-6">Select your character card to represent you in the realm.</p>
 
                 <div className="grid grid-cols-2 gap-4">
                   {DEFAULT_AVATARS.map((av) => {
@@ -291,14 +377,14 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       <div
                         key={av.id}
                         onClick={() => setAvatarId(av.id)}
-                        className={`gold-border cursor-pointer p-4 rounded-xl flex flex-col items-center gap-2 transition-royal ${
+                        className={`border-4 border-black cursor-pointer p-4 flex flex-col items-center gap-2 transition-royal ${
                           isSelected
-                            ? 'bg-brand-gold text-brand-obsidian gold-glow'
-                            : 'bg-brand-obsidian text-brand-ivory opacity-70 hover:opacity-100'
+                            ? 'bg-brand-gold text-brand-obsidian font-bold'
+                            : 'bg-brand-obsidian text-brand-ivory opacity-75 hover:opacity-100'
                         }`}
                       >
-                        <Icon className="h-8 w-8" />
-                        <span className="text-xs font-mono font-bold">{av.name}</span>
+                        <Icon className="h-6 w-6" />
+                        <span className="text-[9px] font-mono">{av.name}</span>
                       </div>
                     );
                   })}
@@ -306,15 +392,15 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('NAME_KINGDOM')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('NAME_KINGDOM')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => {
                     updateData({ avatarId });
                     setStep('INCOME');
                   }}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1"
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  Next <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -324,30 +410,30 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {step === 'INCOME' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">Establish Monthly Harvest</h3>
-                <p className="text-xs text-brand-ivory/60 mb-8">Specify your monthly income (e.g. stipend, allowance, wages). This forms the seed fund of your kingdom.</p>
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Monthly Harvest</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-8">Specify your monthly income harvest. This forms the seed fund of your kingdom treasury.</p>
                 
                 <div className="relative max-w-xs mx-auto">
-                  <span className="absolute left-4 top-3 text-lg text-brand-gold font-bold">🪙</span>
+                  <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🪙</span>
                   <input
                     type="number"
                     placeholder="e.g. 20000"
                     value={monthlyIncome}
                     onChange={(e) => setMonthlyIncome(e.target.value)}
-                    className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-lg text-center font-mono font-bold"
+                    className="pixel-input w-full pl-11 text-center font-mono text-sm"
                   />
                 </div>
 
-                {validationError && <p className="text-xs text-red-400 mt-4 font-mono">{validationError}</p>}
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('AVATAR')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('AVATAR')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => nextStep('INCOME', 'BUDGET')}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1"
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  Next <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -357,32 +443,32 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {step === 'BUDGET' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">Raise Treasury Walls</h3>
-                <p className="text-xs text-brand-ivory/60 mb-8">
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Raise Treasury Walls</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-8">
                   Set a monthly budget cap for **Food & Dining**. If you spend beyond this wall, economic threats will raid your Keep. (Enter 0 to skip)
                 </p>
                 
                 <div className="relative max-w-xs mx-auto">
-                  <span className="absolute left-4 top-3 text-lg text-brand-gold font-bold">🛡️</span>
+                  <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🛡️</span>
                   <input
                     type="number"
                     placeholder="e.g. 5000"
                     value={monthlyBudget}
                     onChange={(e) => setMonthlyBudget(e.target.value)}
-                    className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-lg text-center font-mono font-bold"
+                    className="pixel-input w-full pl-11 text-center font-mono text-sm"
                   />
                 </div>
 
-                {validationError && <p className="text-xs text-red-400 mt-4 font-mono">{validationError}</p>}
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('INCOME')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('INCOME')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => nextStep('BUDGET', 'SAVINGS_GOAL')}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1"
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  Next <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -392,8 +478,8 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {step === 'SAVINGS_GOAL' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">Your First Construction Quest</h3>
-                <p className="text-xs text-brand-ivory/60 mb-6">Create your first savings quest to build vaults. E.g. "Build Castle Tower" (saving for a laptop).</p>
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Treasury Vault Quest</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-6">Create your first savings quest to build vaults. E.g. "Build Castle Tower" (saving for a laptop).</p>
                 
                 <div className="space-y-4">
                   <input
@@ -401,30 +487,30 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                     placeholder="Quest Name (e.g. Build Vault)"
                     value={firstGoalName}
                     onChange={(e) => setFirstGoalName(e.target.value)}
-                    className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 px-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-sm"
+                    className="pixel-input w-full text-xs"
                   />
                   <div className="relative max-w-xs mx-auto">
-                    <span className="absolute left-4 top-3 text-lg text-brand-gold font-bold">🪙</span>
+                    <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🪙</span>
                     <input
                       type="number"
                       placeholder="Target Gold Amount (e.g. 15000)"
                       value={firstGoalTarget}
                       onChange={(e) => setFirstGoalTarget(e.target.value)}
-                      className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-center font-mono text-sm"
+                      className="pixel-input w-full pl-11 text-center font-mono text-xs"
                     />
                   </div>
                 </div>
 
-                {validationError && <p className="text-xs text-red-400 mt-4 font-mono">{validationError}</p>}
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('BUDGET')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('BUDGET')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => nextStep('SAVINGS_GOAL', 'FIRST_TX')}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1"
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  Next <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -434,32 +520,32 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {step === 'FIRST_TX' && (
             <div className="flex flex-col h-full justify-between flex-1">
               <div>
-                <h3 className="text-2xl font-bold text-brand-gold font-display mb-2">First Market Expense</h3>
-                <p className="text-xs text-brand-ivory/60 mb-8">
+                <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">First Market Expense</h3>
+                <p className="text-[10px] text-brand-ivory/60 mb-8">
                   Log your first market purchase (expense) to complete the founding ceremony. E.g. spent 500 gold coins on dinner last night. (Enter 0 to skip)
                 </p>
                 
                 <div className="relative max-w-xs mx-auto">
-                  <span className="absolute left-4 top-3 text-lg text-brand-gold font-bold">🛒</span>
+                  <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🛒</span>
                   <input
                     type="number"
                     placeholder="e.g. 500"
                     value={firstTxAmount}
                     onChange={(e) => setFirstTxAmount(e.target.value)}
-                    className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-3 pl-12 pr-4 text-brand-ivory focus:outline-none focus:border-brand-gold transition-royal text-lg text-center font-mono font-bold"
+                    className="pixel-input w-full pl-11 text-center font-mono text-sm"
                   />
                 </div>
 
-                {validationError && <p className="text-xs text-red-400 mt-4 font-mono">{validationError}</p>}
-                {authError && <p className="text-xs text-red-400 mt-4 font-mono">{authError}</p>}
+                {validationError && <p className="text-[10px] text-red-400 mt-4 font-mono">{validationError}</p>}
+                {authError && <p className="text-[10px] text-red-400 mt-4 font-mono">{authError}</p>}
               </div>
 
               <div className="flex justify-between items-center mt-8">
-                <button onClick={() => prevStep('SAVINGS_GOAL')} className="text-xs opacity-75 hover:opacity-100 flex items-center gap-1"><ArrowLeft className="h-3 w-3" /> Back</button>
+                <button onClick={() => prevStep('SAVINGS_GOAL')} className="pixel-btn py-1.5 px-3 flex items-center gap-1"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>
                 <button
                   onClick={() => nextStep('FIRST_TX', 'KINGDOM_GROW')}
                   disabled={authLoading || submitting}
-                  className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold px-6 py-2 rounded-full flex items-center gap-1 text-sm disabled:opacity-50"
+                  className="pixel-btn-gold py-1.5 px-4 flex items-center gap-1 disabled:opacity-50"
                 >
                   {authLoading || submitting ? 'Constructing...' : 'Found Kingdom 👑'}
                 </button>
@@ -474,26 +560,26 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                 initial={{ scale: 0.8, rotate: -10 }}
                 animate={{ scale: 1.1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 10 }}
-                className="gold-border p-6 rounded-full bg-brand-slate/60 mb-6 gold-glow relative"
+                className="border-4 border-black p-5 bg-brand-slate mb-6 relative"
               >
-                <Crown className="h-16 w-16 text-brand-gold" />
+                <Crown className="h-12 w-12 text-brand-gold" />
                 <motion.div
                   animate={{ scale: [1, 1.2, 1], rotate: [0, 360, 0] }}
                   transition={{ repeat: Infinity, duration: 4 }}
-                  className="absolute -top-1 -right-1 text-2xl"
+                  className="absolute -top-1 -right-1 text-xl"
                 >
                   ✨
                 </motion.div>
               </motion.div>
 
-              <h3 className="text-3xl font-extrabold text-brand-gold text-glow mb-4">Your Kingdom Rises!</h3>
-              <p className="text-sm text-brand-ivory/80 max-w-sm mb-8 leading-relaxed">
-                🎉 Congratulations! The maps have been drawn, the initial crops harvested, and the keep foundations laid down. Your Prosperity Score starts at **50/100**!
+              <h3 className="text-base font-extrabold text-brand-gold mb-4 uppercase tracking-widest text-glow">Your Kingdom Rises!</h3>
+              <p className="text-xs text-brand-ivory/80 max-w-sm mb-8 leading-relaxed">
+                🎉 Congratulations! The maps have been drawn, the initial crops harvested, and the keep foundations laid down. Your Prosperity Score starts at 50/100!
               </p>
 
               <button
                 onClick={() => setStep('TOUR_PROMPT')}
-                className="gold-border gold-glow bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold py-3 px-8 rounded-full flex items-center gap-2"
+                className="pixel-btn-gold py-2.5 px-6 flex items-center gap-2"
               >
                 Begin Reign <ArrowRight className="h-4 w-4" />
               </button>
@@ -503,22 +589,22 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
           {/* 10. Tour Prompt Screen */}
           {step === 'TOUR_PROMPT' && (
             <div className="flex flex-col items-center justify-center text-center my-auto">
-              <Compass className="h-16 w-16 text-brand-gold animate-pulse mb-6" />
-              <h3 className="text-2xl font-bold text-brand-gold font-display mb-4">Inspect the Realm?</h3>
-              <p className="text-sm text-brand-ivory/70 max-w-sm mb-8">
+              <Compass className="h-12 w-12 text-brand-gold animate-pulse mb-6" />
+              <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Inspect the Realm?</h3>
+              <p className="text-xs text-brand-ivory/70 max-w-sm mb-8">
                 Your Grand Chancellor stands ready. Shall we take a quick guided tour of the Keep, the Farms, the Marketplace, and the Advisors Tower?
               </p>
 
               <div className="flex flex-col gap-3 w-full max-w-xs">
                 <button
                   onClick={onTourStart}
-                  className="gold-border gold-glow bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold py-3 rounded-full text-sm"
+                  className="pixel-btn-gold py-2.5 w-full text-xs"
                 >
-                  Embark on Tour ⚔️
+                  Embark on Tour ⚔
                 </button>
                 <button
                   onClick={onFinishWithoutTour}
-                  className="gold-border bg-brand-slate hover:bg-brand-slate/80 transition-royal text-brand-ivory py-3 rounded-full text-sm font-medium"
+                  className="pixel-btn py-2.5 w-full text-xs"
                 >
                   Enter Keep directly 🏰
                 </button>

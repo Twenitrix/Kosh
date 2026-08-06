@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Trash2, Calendar, DollarSign, FileText } from 'lucide-react';
+import { Plus, Trash2, Calendar } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { TRANSACTION_CATEGORIES } from 'shared';
 
@@ -17,7 +17,6 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Toggle type -> set default category
   const handleTypeChange = (newType: 'INCOME' | 'EXPENSE') => {
     setType(newType);
     setCategory(
@@ -33,7 +32,7 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
     const numericAmount = Number(amount);
 
     if (isNaN(numericAmount) || numericAmount <= 0) {
-      setError('Please enter a valid positive gold amount.');
+      setError('Invalid gold coin amount.');
       return;
     }
 
@@ -47,13 +46,12 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
         note: note.trim() || null
       });
 
-      // Reset
       setAmount('');
       setNote('');
       setIsOpen(false);
       onTransactionLogged();
     } catch (err: any) {
-      setError(err.message || 'Failed to record transaction');
+      setError(err.message || 'Failed to write ledger');
     } finally {
       setSubmitting(false);
     }
@@ -70,57 +68,55 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
   };
 
   return (
-    <div className="gold-border bg-[#14141d]/80 rounded-xl p-5 flex flex-col justify-between flex-1">
+    <div className="retro-box bg-brand-slate p-5 flex flex-col justify-between">
       <div>
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-sm font-bold text-brand-gold font-display uppercase tracking-wider">Kingdom Ledger</h3>
+          <h3 className="text-[10px] font-display font-bold text-brand-gold uppercase tracking-wider">Kingdom Ledger</h3>
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="gold-border bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold transition-royal text-xs font-mono font-bold px-3 py-1 rounded-full flex items-center gap-1"
+            className="pixel-btn-gold py-1 px-3 text-[8px]"
           >
-            <Plus className="h-3.5 w-3.5" /> Log Record
+            <Plus className="inline h-3 w-3 mr-0.5" /> Log Entry
           </button>
         </div>
 
-        {/* Add Transaction Form Drawer/Box */}
+        {/* Add Transaction Drawer */}
         {isOpen && (
-          <form onSubmit={handleSubmit} className="gold-border border-x-0 border-t-0 pb-5 mb-5 space-y-4">
-            {/* Type selector */}
+          <form onSubmit={handleSubmit} className="border-b-4 border-black pb-4 mb-4 space-y-4">
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => handleTypeChange('EXPENSE')}
-                className={`flex-1 text-center py-1.5 rounded-lg text-xs font-mono font-bold transition-royal border ${
+                className={`flex-1 text-center py-1.5 border-4 border-black text-[9px] font-display transition-royal ${
                   type === 'EXPENSE'
-                    ? 'bg-red-950/20 border-red-500/50 text-red-400'
-                    : 'bg-brand-obsidian border-brand-slate opacity-65 text-brand-ivory'
+                    ? 'bg-brand-brick text-brand-ivory font-bold'
+                    : 'bg-brand-obsidian text-brand-ivory opacity-60'
                 }`}
               >
-                Market Expense 🛒
+                Expense 🛒
               </button>
               <button
                 type="button"
                 onClick={() => handleTypeChange('INCOME')}
-                className={`flex-1 text-center py-1.5 rounded-lg text-xs font-mono font-bold transition-royal border ${
+                className={`flex-1 text-center py-1.5 border-4 border-black text-[9px] font-display transition-royal ${
                   type === 'INCOME'
-                    ? 'bg-emerald-950/20 border-emerald-500/50 text-emerald-400'
-                    : 'bg-brand-obsidian border-brand-slate opacity-65 text-brand-ivory'
+                    ? 'bg-emerald-900 text-brand-ivory font-bold'
+                    : 'bg-brand-obsidian text-brand-ivory opacity-60'
                 }`}
               >
-                Farms Harvest 🌾
+                Harvest 🌾
               </button>
             </div>
 
-            {/* Inputs */}
             <div className="grid grid-cols-2 gap-3">
               <div className="relative">
-                <DollarSign className="absolute left-2.5 top-2.5 h-4 w-4 text-brand-gold/60" />
+                <span className="absolute left-3 top-2.5 text-xs">🪙</span>
                 <input
                   type="number"
-                  placeholder="Amount"
+                  placeholder="Gold"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-2 pl-8 pr-3 text-xs text-brand-ivory focus:outline-none focus:border-brand-gold font-mono font-bold"
+                  className="pixel-input w-full pl-8 text-xs font-mono"
                   required
                 />
               </div>
@@ -128,7 +124,7 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="bg-brand-obsidian border border-brand-slate rounded-lg py-2 px-3 text-xs text-brand-ivory focus:outline-none focus:border-brand-gold font-mono"
+                className="pixel-input w-full text-xs font-mono"
               >
                 {type === 'INCOME'
                   ? TRANSACTION_CATEGORIES.INCOME.map((cat) => (
@@ -145,30 +141,30 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
             </div>
 
             <div className="relative">
-              <FileText className="absolute left-2.5 top-2.5 h-4 w-4 text-brand-gold/60" />
+              <span className="absolute left-3 top-2.5 text-xs">🖋️</span>
               <input
                 type="text"
-                placeholder="Ledger Note (e.g. bought wood)"
+                placeholder="Ledger Note (e.g. bought stone)"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-2 pl-8 pr-3 text-xs text-brand-ivory focus:outline-none focus:border-brand-gold"
+                className="pixel-input w-full pl-8 text-xs"
               />
             </div>
 
-            {error && <p className="text-[10px] text-red-400 font-mono">{error}</p>}
+            {error && <p className="text-[9px] text-red-400 font-mono">{error}</p>}
 
             <div className="flex gap-2">
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal font-bold text-xs py-2 rounded-lg"
+                className="flex-1 pixel-btn-gold py-1.5"
               >
-                {submitting ? 'Writing scrolls...' : 'Log Entry 🖋️'}
+                {submitting ? 'Writing...' : 'Write Entry 🖋️'}
               </button>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="gold-border bg-brand-slate hover:bg-brand-slate/80 text-brand-ivory transition-royal text-xs py-2 px-4 rounded-lg"
+                className="pixel-btn py-1.5 px-4"
               >
                 Cancel
               </button>
@@ -179,8 +175,8 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
         {/* Ledger List */}
         <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
           {transactions.length === 0 ? (
-            <p className="text-[10px] text-brand-ivory/40 font-mono py-8 text-center">
-              The ledger scrolls are empty. Log your first harvest or expense.
+            <p className="text-[9px] text-brand-ivory/40 font-mono py-8 text-center">
+              The ledger scrolls are empty. Log your first harvest.
             </p>
           ) : (
             transactions.map((t) => {
@@ -192,15 +188,15 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
               return (
                 <div
                   key={t.id}
-                  className="gold-border bg-brand-obsidian/40 px-3 py-2 rounded-lg flex items-center justify-between group hover:bg-brand-slate/20 transition-royal"
+                  className="border-4 border-black bg-brand-obsidian px-3 py-2 flex items-center justify-between group hover:bg-brand-slate transition-royal"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-base">{isExpense ? '🛒' : '🌾'}</span>
+                    <span className="text-sm">{isExpense ? '🛒' : '🌾'}</span>
                     <div>
-                      <p className="text-xs font-bold text-brand-ivory font-mono">
+                      <p className="text-[10px] font-bold text-brand-ivory font-mono">
                         {t.category.replace('_', ' ')}
                       </p>
-                      <p className="text-[9px] text-brand-ivory/50 flex items-center gap-1">
+                      <p className="text-[9px] text-brand-ivory/50 flex items-center gap-1 font-mono">
                         <Calendar className="h-2.5 w-2.5" /> {dateStr}
                         {t.note && <span>• {t.note}</span>}
                       </p>

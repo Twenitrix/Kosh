@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 export type OnboardingStep =
   | 'LANDING'
+  | 'LOGIN'
   | 'ACCOUNT'
   | 'NAME_KINGDOM'
   | 'AVATAR'

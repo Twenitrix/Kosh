@@ -11,7 +11,7 @@ export default function AdvisorPanel() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'advisor',
-      content: 'Greetings, Your Majesty. I have inspected our treasury vaults and compiled the ledger scrolls. Query me on our budgets, savings quests, or spending habits, and I shall provide counsel.'
+      content: 'Greetings, Sovereign. I have inspected our treasury vaults and compiled the ledger scrolls. Query me on our budgets, savings quests, or spending habits, and I shall provide counsel.'
     }
   ]);
   const [input, setInput] = useState('');
@@ -51,15 +51,15 @@ export default function AdvisorPanel() {
   };
 
   return (
-    <div id="tour-advisor" className="gold-border bg-[#14141d]/80 rounded-xl p-5 flex flex-col justify-between h-[360px] md:h-full flex-1">
+    <div className="retro-box bg-brand-slate p-5 flex flex-col justify-between h-[360px] md:h-full">
       <div className="flex flex-col h-full justify-between">
         {/* Header */}
-        <div className="flex justify-between items-center pb-3 border-b border-brand-slate/30 mb-3">
+        <div className="flex justify-between items-center pb-3 border-b-4 border-black mb-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-brand-gold animate-pulse" />
-            <h3 className="text-sm font-bold text-brand-gold font-display uppercase tracking-wider">Royal Advisor</h3>
+            <Sparkles className="h-3.5 w-3.5 text-brand-gold animate-pulse" />
+            <h3 className="text-[10px] font-display font-bold text-brand-gold uppercase tracking-wider">Royal Advisor</h3>
           </div>
-          <span className="text-[9px] font-mono text-brand-ivory/50">Grand Chancellor Llama 3.1</span>
+          <span className="text-[7px] font-display text-brand-ivory/50">Llama 3.1</span>
         </div>
 
         {/* Message logs */}
@@ -72,10 +72,10 @@ export default function AdvisorPanel() {
                 className={`flex ${isAdvisor ? 'justify-start' : 'justify-end'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-xl px-3.5 py-2 text-[11px] leading-relaxed transition-royal ${
+                  className={`max-w-[90%] border-4 border-black px-3 py-2 text-[10px] leading-relaxed transition-royal ${
                     isAdvisor
-                      ? 'bg-brand-obsidian/60 text-brand-ivory gold-border border-l-brand-gold border-l-2'
-                      : 'bg-brand-gold text-brand-obsidian font-medium font-mono'
+                      ? 'bg-brand-obsidian text-brand-ivory border-l-brand-gold'
+                      : 'bg-brand-gold text-brand-obsidian font-bold font-mono'
                   }`}
                 >
                   {msg.content}
@@ -85,9 +85,9 @@ export default function AdvisorPanel() {
           })}
           {loading && (
             <div className="flex justify-start">
-              <div className="bg-brand-obsidian/60 text-brand-ivory/70 gold-border rounded-xl px-3.5 py-2 text-[10px] font-mono flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full border border-brand-gold border-t-transparent animate-spin"></span>
-                <span>Chancellor is consulting the ledger scrolls...</span>
+              <div className="bg-brand-obsidian text-brand-ivory/70 border-4 border-black px-3 py-2 text-[9px] font-mono flex items-center gap-2">
+                <span className="h-2 w-2 border border-brand-gold border-t-transparent animate-spin"></span>
+                <span>Chancellor is consulting scrolls...</span>
               </div>
             </div>
           )}
@@ -97,22 +97,22 @@ export default function AdvisorPanel() {
         {/* Form Input */}
         <form onSubmit={handleSend} className="flex gap-2">
           <div className="relative flex-1">
-            <MessageSquare className="absolute left-3 top-2.5 h-4 w-4 text-brand-gold/60" />
+            <MessageSquare className="absolute left-3 top-3 h-4 w-4 text-brand-gold/60" />
             <input
               type="text"
-              placeholder="Ask for budgeting advice..."
+              placeholder="Ask for strategic advice..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="w-full bg-brand-obsidian border border-brand-slate rounded-lg py-2.5 pl-10 pr-4 text-xs text-brand-ivory focus:outline-none focus:border-brand-gold font-mono"
+              className="pixel-input w-full pl-9 text-xs"
               required
             />
           </div>
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="gold-border bg-brand-gold text-brand-obsidian hover:bg-brand-gold/90 transition-royal p-2.5 rounded-lg flex items-center justify-center disabled:opacity-50"
+            className="pixel-btn-gold py-2 px-3 flex items-center justify-center disabled:opacity-50"
           >
-            <Send className="h-4 w-4" />
+            <Send className="h-3.5 w-3.5" />
           </button>
         </form>
       </div>

@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-obsidian: #0D0D12;
-  --color-brand-gold: #C9A84C;
-  --color-brand-ivory: #FAF8F5;
-  --color-brand-slate: #2A2A35;
+  /* Retro 16-bit RPG Palette */
+  --color-brand-obsidian: #12121c; /* Deep dungeon purple */
+  --color-brand-slate: #1f1f2e;    /* Dark stone menu */
+  --color-brand-gold: #E2B13C;     /* Shiny retro gold coins */
+  --color-brand-ivory: #f4edd4;    /* Retro parchment text */
+  --color-brand-brick: #8f3d3d;    /* Ancient brick red */
   
-  --font-display: "Cinzel", Georgia, serif;
+  --font-display: "Press Start 2P", monospace;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-mono: "VT323", monospace;
   
-  --radius-lg: 16px;
+  --radius-lg: 0px; /* Pixel art relies on sharp corners! */
 }
 
 /* Custom Base Styles */
@@ -23,67 +25,150 @@
     color: var(--color-brand-ivory);
     overflow-x: hidden;
     scroll-behavior: smooth;
+    image-rendering: pixelated;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 0px #000;
   }
 
-  /* Custom Scrollbar */
+  /* Custom Pixel Scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0D0D12;
+    background: #12121c;
+    border-left: 4px solid #000;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2A2A35;
-    border-radius: 3px;
+    background: #E2B13C;
+    border: 2px solid #000;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #C9A84C;
+    background: #FAF8F5;
   }
 }
 
-/* Custom Utilities for Midnight Luxe Glow */
-@layer utilities {
-  .gold-glow {
-    box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
-  }
-  .gold-border {
-    border: 1px solid rgba(201, 168, 76, 0.2);
-  }
-  .gold-border-hover {
-    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .gold-border-hover:hover {
-    border-color: rgba(201, 168, 76, 0.6);
-    box-shadow: 0 0 15px rgba(201, 168, 76, 0.1);
-  }
-  .text-glow {
-    text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
-  }
+/* Retro CRT scanlines overlay */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+  z-index: 9999;
 }
 
-/* Interactive elements transition curves */
-.transition-royal {
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+/* Retro RPG Dialog Containers */
+.retro-box {
+  border: 4px solid #000;
+  background-color: #1f1f2e;
+  box-shadow: 
+    inset -4px -4px 0px #12121c,
+    inset 4px 4px 0px rgba(255, 255, 255, 0.1),
+    4px 4px 0px #000;
+  position: relative;
 }
 
-/* Pulse keyframes for active status indicators */
-@keyframes royalPulse {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
+/* Gold highlighted containers (E.g. Keep card) */
+.retro-box-gold {
+  border: 4px solid #000;
+  background-color: #1f1f2e;
+  box-shadow: 
+    inset -4px -4px 0px #12121c,
+    inset 4px 4px 0px #E2B13C,
+    4px 4px 0px #000;
+  position: relative;
 }
 
-.pulse-indicator {
-  animation: royalPulse 2s infinite ease-in-out;
+/* Retro RPG Buttons */
+.pixel-btn {
+  border: 4px solid #000;
+  background-color: #8f3d3d; /* Brick red */
+  color: #FAF8F5;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 8px 16px;
+  box-shadow: 
+    inset -3px -3px 0px #502222,
+    inset 3px 3px 0px rgba(255, 255, 255, 0.2);
+  transition: all 0.1s steps(2);
+  cursor: pointer;
+  position: relative;
+}
+
+.pixel-btn:hover {
+  background-color: #a44646;
+}
+
+.pixel-btn:active {
+  box-shadow: 
+    inset 3px 3px 0px #502222,
+    inset -3px -3px 0px rgba(255, 255, 255, 0.2);
+  transform: translate(2px, 2px);
+}
+
+.pixel-btn-gold {
+  border: 4px solid #000;
+  background-color: #E2B13C;
+  color: #12121c;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 8px 16px;
+  box-shadow: 
+    inset -3px -3px 0px #9e7926,
+    inset 3px 3px 0px rgba(255, 255, 255, 0.4);
+  transition: all 0.1s steps(2);
+  cursor: pointer;
+}
+
+.pixel-btn-gold:hover {
+  background-color: #efc453;
+}
+
+.pixel-btn-gold:active {
+  box-shadow: 
+    inset 3px 3px 0px #9e7926,
+    inset -3px -3px 0px rgba(255, 255, 255, 0.4);
+  transform: translate(2px, 2px);
+}
+
+/* Retro Inputs */
+.pixel-input {
+  border: 4px solid #000;
+  background-color: #12121c;
+  color: #f4edd4;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  box-shadow: inset 3px 3px 0px #000;
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: #E2B13C;
+}
+
+/* Heart/Health status containers */
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.retro-heart {
+  display: inline-block;
+  animation: heartBeat 1.2s infinite steps(2);
+  color: #D63E3E;
 }
