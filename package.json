@@ -1,0 +1,21 @@
+{
+  "name": "kosh-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KOSH - Build Your Kingdom, Master Your Money",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=shared",
+    "build": "npm run build --workspaces --if-present",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
