@@ -237,7 +237,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       placeholder="Enter Email Address"
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      className="pixel-input w-full pl-11 text-xs"
+                      className="pixel-input pixel-input-with-icon w-full text-xs"
                       required
                     />
                   </div>
@@ -248,7 +248,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       placeholder="Enter Cipher Password"
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
-                      className="pixel-input w-full pl-11 text-xs"
+                      className="pixel-input pixel-input-with-icon w-full text-xs"
                       required
                     />
                   </div>
@@ -292,7 +292,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       placeholder="Username (e.g. Ayush)"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="pixel-input w-full pl-11 text-xs"
+                      className="pixel-input pixel-input-with-icon w-full text-xs"
                     />
                   </div>
                   <div className="relative">
@@ -302,7 +302,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       placeholder="Email Address"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="pixel-input w-full pl-11 text-xs"
+                      className="pixel-input pixel-input-with-icon w-full text-xs"
                     />
                   </div>
                   <div className="relative">
@@ -312,7 +312,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       placeholder="Cipher Password (min 6 chars)"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="pixel-input w-full pl-11 text-xs"
+                      className="pixel-input pixel-input-with-icon w-full text-xs"
                     />
                   </div>
                 </div>
@@ -420,7 +420,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                     placeholder="e.g. 20000"
                     value={monthlyIncome}
                     onChange={(e) => setMonthlyIncome(e.target.value)}
-                    className="pixel-input w-full pl-11 text-center font-mono text-sm"
+                    className="pixel-input pixel-input-with-icon w-full text-center font-mono text-sm"
                   />
                 </div>
 
@@ -455,7 +455,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                     placeholder="e.g. 5000"
                     value={monthlyBudget}
                     onChange={(e) => setMonthlyBudget(e.target.value)}
-                    className="pixel-input w-full pl-11 text-center font-mono text-sm"
+                    className="pixel-input pixel-input-with-icon w-full text-center font-mono text-sm"
                   />
                 </div>
 
@@ -496,7 +496,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                       placeholder="Target Gold Amount (e.g. 15000)"
                       value={firstGoalTarget}
                       onChange={(e) => setFirstGoalTarget(e.target.value)}
-                      className="pixel-input w-full pl-11 text-center font-mono text-xs"
+                      className="pixel-input pixel-input-with-icon w-full text-center font-mono text-xs"
                     />
                   </div>
                 </div>
@@ -532,7 +532,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                     placeholder="e.g. 500"
                     value={firstTxAmount}
                     onChange={(e) => setFirstTxAmount(e.target.value)}
-                    className="pixel-input w-full pl-11 text-center font-mono text-sm"
+                    className="pixel-input pixel-input-with-icon w-full text-center font-mono text-sm"
                   />
                 </div>
 

@@ -103,7 +103,7 @@ export default function AdvisorPanel() {
               placeholder="Ask for strategic advice..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="pixel-input w-full pl-9 text-xs"
+              className="pixel-input pixel-input-with-icon w-full text-xs"
               required
             />
           </div>

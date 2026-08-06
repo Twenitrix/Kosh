@@ -116,7 +116,7 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
                   placeholder="Gold"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="pixel-input w-full pl-8 text-xs font-mono"
+                  className="pixel-input pixel-input-with-icon w-full text-xs font-mono"
                   required
                 />
               </div>
@@ -147,7 +147,7 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
                 placeholder="Ledger Note (e.g. bought stone)"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="pixel-input w-full pl-8 text-xs"
+                className="pixel-input pixel-input-with-icon w-full text-xs"
               />
             </div>
 
