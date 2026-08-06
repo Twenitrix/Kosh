@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+
 
 interface CastleIllustrationProps {
   score: number;
@@ -119,16 +119,7 @@ export default function CastleIllustration({ score, streak, tier }: CastleIllust
           )}
         </svg>
 
-        {/* Streak Fire block */}
-        {streak > 0 && (
-          <motion.div
-            animate={{ y: [0, -4, 0] }}
-            transition={{ repeat: Infinity, duration: 1, ease: 'easeInOut' }}
-            className="absolute top-[40%] left-[49%] -translate-x-1/2 text-sm select-none"
-          >
-            🔥
-          </motion.div>
-        )}
+
 
         {/* Garden plants (Streak triggered) */}
         {hasGardens && (
