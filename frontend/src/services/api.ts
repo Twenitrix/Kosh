@@ -109,8 +109,8 @@ function updateKingdomMetrics() {
     savingsGoals: goals,
     missions: updatedMissions,
     monthlySummary: {
-      totalIncome: incomes,
-      totalExpense: expenses,
+      income: incomes,
+      expenses,
       balance
     }
   };
@@ -134,14 +134,14 @@ export const api = {
     setStorageItem('kosh_savings_goals', []);
     setStorageItem('kosh_missions', DEFAULT_MISSIONS);
     localStorage.setItem('kosh_token', 'mock-token-session-active');
-    return { data: { token: 'mock-token-session-active', user: newUser } };
+    return { data: { accessToken: 'mock-token-session-active', user: newUser } };
   },
 
   login: async (body: any) => {
     const existing = getStorageItem('kosh_user', DEFAULT_USER);
     if (body.email === 'chancellor@kosh.com' || body.email === existing.email) {
       localStorage.setItem('kosh_token', 'mock-token-session-active');
-      return { data: { token: 'mock-token-session-active', user: existing } };
+      return { data: { accessToken: 'mock-token-session-active', user: existing } };
     }
     throw new Error('Invalid email or passcode credentials');
   },
@@ -318,9 +318,9 @@ Provide actionable personal finance counsel in this style. Keep responses under 
 
       const data = await response.json();
       const content = data?.choices?.[0]?.message?.content || 'The Grand Chancellor is temporarily reviewing scrolls in the archives. Please consult him shortly!';
-      return { data: { response: content } };
+      return { data: { advice: content } };
     } catch (err) {
-      return { data: { response: 'The archives are locked. Please try querying the Grand Chancellor again later.' } };
+      return { data: { advice: 'The archives are locked. Please try querying the Grand Chancellor again later.' } };
     }
   }
 };
