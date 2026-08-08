@@ -206,7 +206,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                 Welcome, Sovereign. Embark on a retro RPG fantasy where writing expenses grows your castle, setting budgets defends the land, and saving gold unlocks legendary vaults.
               </p>
               
-              <div className="flex flex-col gap-3 w-full max-w-xs">
+              <div className="flex flex-col gap-3 w-full max-w-md">
                 <button
                   onClick={() => setStep('ACCOUNT')}
                   className="pixel-btn-gold py-2.5 px-4 w-full"
@@ -414,7 +414,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                 <h3 className="text-sm font-bold text-brand-gold font-display mb-4 uppercase tracking-wider">Monthly Harvest</h3>
                 <p className="text-[10px] text-brand-ivory/60 mb-8">Specify your monthly income harvest. This forms the seed fund of your kingdom treasury.</p>
                 
-                <div className="relative max-w-xs mx-auto">
+                <div className="relative max-w-md mx-auto">
                   <span className="absolute left-4 top-3.5 text-base text-brand-gold font-bold"><GoldCoin className="h-4 w-4" /></span>
                   <input
                     type="number"
@@ -449,7 +449,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                   Set a monthly budget cap for **Food & Dining**. If you spend beyond this wall, economic threats will raid your Keep. (Enter 0 to skip)
                 </p>
                 
-                <div className="relative max-w-xs mx-auto">
+                <div className="relative max-w-md mx-auto">
                   <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🛡️</span>
                   <input
                     type="number"
@@ -490,7 +490,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                     onChange={(e) => setFirstGoalName(e.target.value)}
                     className="pixel-input w-full text-xs"
                   />
-                  <div className="relative max-w-xs mx-auto">
+                  <div className="relative max-w-md mx-auto">
                     <span className="absolute left-4 top-3 text-base text-brand-gold font-bold"><GoldCoin className="h-4 w-4" /></span>
                     <input
                       type="number"
@@ -526,7 +526,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                   Log your first market purchase (expense) to complete the founding ceremony. E.g. spent 500 gold coins on dinner last night. (Enter 0 to skip)
                 </p>
                 
-                <div className="relative max-w-xs mx-auto">
+                <div className="relative max-w-md mx-auto">
                   <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🛒</span>
                   <input
                     type="number"
@@ -596,7 +596,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                 Your Grand Chancellor stands ready. Shall we take a quick guided tour of the Keep, the Farms, the Marketplace, and the Advisors Tower?
               </p>
 
-              <div className="flex flex-col gap-3 w-full max-w-xs">
+              <div className="flex flex-col gap-3 w-full max-w-md">
                 <button
                   onClick={onTourStart}
                   className="pixel-btn-gold py-2.5 w-full text-xs"

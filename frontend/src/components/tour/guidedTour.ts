@@ -14,7 +14,7 @@ export function startGuidedTour(onComplete?: () => void) {
         element: '#tour-castle',
         popover: {
           title: '🏰 The Keep (Prosperity Keep)',
-          description: 'Here reigns your Prosperity Score. As you adhere to budgets and make savings, your keep upgrades visually! Watch your streak flames burn bright.',
+          description: 'Here reigns your Prosperity Score. As your Level increases, your Keep upgrades visually through 5 tiers: Apprentice Village 🏡 -> Builder Keep 🏰 -> Knight Castle 🏰 -> Ruler Kingdom 👑 -> Emperor Empire 🌟! Watch your kingdom grow.',
           side: 'bottom',
           align: 'start'
         }
