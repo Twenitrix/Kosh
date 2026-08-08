@@ -15,6 +15,7 @@ import {
 import { useOnboardingStore, OnboardingStep } from '../../store/onboardingStore.js';
 import { useAuthStore } from '../../store/authStore.js';
 import { DEFAULT_AVATARS } from 'shared';
+import GoldCoin from '../dashboard/GoldCoin.js';
 
 const avatarIcons: Record<string, any> = {
   avatar_king: Crown,
@@ -414,7 +415,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                 <p className="text-[10px] text-brand-ivory/60 mb-8">Specify your monthly income harvest. This forms the seed fund of your kingdom treasury.</p>
                 
                 <div className="relative max-w-xs mx-auto">
-                  <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🪙</span>
+                  <span className="absolute left-4 top-3.5 text-base text-brand-gold font-bold"><GoldCoin className="h-4 w-4" /></span>
                   <input
                     type="number"
                     placeholder="e.g. 20000"
@@ -490,7 +491,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                     className="pixel-input w-full text-xs"
                   />
                   <div className="relative max-w-xs mx-auto">
-                    <span className="absolute left-4 top-2.5 text-base text-brand-gold font-bold">🪙</span>
+                    <span className="absolute left-4 top-3 text-base text-brand-gold font-bold"><GoldCoin className="h-4 w-4" /></span>
                     <input
                       type="number"
                       placeholder="Target Gold Amount (e.g. 15000)"

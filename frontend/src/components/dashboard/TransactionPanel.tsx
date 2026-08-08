@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus, Trash2, Calendar } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { TRANSACTION_CATEGORIES } from 'shared';
+import GoldCoin from './GoldCoin.js';
 
 interface TransactionPanelProps {
   transactions: any[];
@@ -110,7 +111,7 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
 
             <div className="grid grid-cols-2 gap-3">
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-xs">🪙</span>
+                <span className="absolute left-3.5 top-3.5 text-xs"><GoldCoin className="h-3 w-3" /></span>
                 <input
                   type="number"
                   placeholder="Gold"
@@ -204,11 +205,11 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
                   </div>
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-xs font-mono font-bold ${
+                      className={`text-xs font-mono font-bold flex items-center ${
                         isExpense ? 'text-red-400' : 'text-emerald-400'
                       }`}
                     >
-                      {isExpense ? '-' : '+'}🪙{t.amount}
+                      {isExpense ? '-' : '+'}<GoldCoin className="h-3 w-3 mr-0.5" />{t.amount}
                     </span>
                     <button
                       onClick={() => handleDelete(t.id)}

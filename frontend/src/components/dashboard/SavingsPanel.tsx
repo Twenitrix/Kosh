@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Check } from 'lucide-react';
 import { api } from '../../services/api.js';
+import GoldCoin from './GoldCoin.js';
 
 interface SavingsPanelProps {
   savingsGoals: any[];
@@ -149,8 +150,8 @@ export default function SavingsPanel({ savingsGoals, onSavingsUpdated }: Savings
                       <span className="text-sm">{isCompleted ? '👑' : '🗝️'}</span>
                       <div>
                         <h4 className="text-[10px] font-bold text-brand-ivory font-mono">{g.name}</h4>
-                        <p className="text-[9px] text-brand-ivory/50 font-mono">
-                          Goal: 🪙{g.targetAmount} | Save: 🪙{g.currentAmount}
+                        <p className="text-[9px] text-brand-ivory/50 font-mono flex items-center gap-1 mt-0.5">
+                          Goal: <GoldCoin className="h-3 w-3" /> {g.targetAmount} | Save: <GoldCoin className="h-3 w-3" /> {g.currentAmount}
                         </p>
                       </div>
                     </div>

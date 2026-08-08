@@ -13,6 +13,7 @@ import AnalyticsPanel from './components/dashboard/AnalyticsPanel.js';
 import MissionsPanel from './components/dashboard/MissionsPanel.js';
 import SavingsPanel from './components/dashboard/SavingsPanel.js';
 import AdvisorPanel from './components/dashboard/AdvisorPanel.js';
+import GoldCoin from './components/dashboard/GoldCoin.js';
 
 export default function App() {
   const { isAuthenticated, isLoading: isAuthLoading, checkAuth, user, logout } = useAuthStore();
@@ -119,7 +120,10 @@ export default function App() {
             <div className="retro-box bg-brand-slate p-4 grid grid-cols-3 gap-2 text-center">
               <div className="flex flex-col p-2 border-2 border-black bg-brand-obsidian">
                 <span className="text-[7px] font-display text-brand-gold font-bold">GOLD</span>
-                <span className="text-sm font-mono font-bold text-brand-ivory mt-1">🪙{dash.user.coins}</span>
+                <span className="text-sm font-mono font-bold text-brand-ivory mt-1 flex items-center justify-center gap-1">
+                  <GoldCoin className="h-4 w-4" />
+                  {dash.user.coins}
+                </span>
               </div>
               <div className="flex flex-col p-2 border-2 border-black bg-brand-obsidian">
                 <span className="text-[7px] font-display text-brand-gold font-bold">XP</span>
@@ -127,8 +131,9 @@ export default function App() {
               </div>
               <div className="flex flex-col p-2 border-2 border-black bg-brand-obsidian">
                 <span className="text-[7px] font-display text-brand-gold font-bold">BALANCE</span>
-                <span className={`text-sm font-mono font-bold mt-1 ${dash.monthlySummary.balance >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                  🪙{dash.monthlySummary.balance}
+                <span className={`text-sm font-mono font-bold mt-1 flex items-center justify-center gap-1 ${dash.monthlySummary.balance >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <GoldCoin className="h-4 w-4" />
+                  {dash.monthlySummary.balance}
                 </span>
               </div>
             </div>
