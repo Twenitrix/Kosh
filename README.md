@@ -1,10 +1,12 @@
 # 🏰 KOSH — Retro RPG Gamified Personal Finance
 
+**Live Realm:** [koshwebsite.netlify.app](https://koshwebsite.netlify.app)
+
 **KOSH** is a retro 8-bit gamified personal finance ledger that transforms budgeting and saving into a medieval kingdom-building RPG. Inspired by *Habitica* and classic 16-bit RPGs, KOSH allows you to track expenses, set budget walls, complete savings quests, and build a glorious empire.
 
 ---
 
-## 📸 Screenshots
+## ⚔️ Visual Preview
 
 ### ⚔️ The Royal Treasury Dashboard
 Behold your castle keep, active missions, marketplace transaction panel, savings quests, and real-time financial stats inside a retro pixel CRT screen layout:
@@ -49,15 +51,4 @@ Watch your realm upgrade dynamically through 5 visual levels based on your XP:
 * **Database & API:** 100% Client-Side LocalStorage Mock Database layer allowing instant, stateless hosting on Vercel with zero database configuration.
 * **AI Engine:** Direct secure browser fetch calling Meta's Llama-3.1 model via the NVIDIA API catalog.
 
----
 
-## 🚀 1-Click Deployment (Vercel)
-
-KOSH is designed to build and deploy immediately on Vercel with zero server setup or database configurations:
-
-1. Import your repository to [Vercel](https://vercel.com).
-2. Configure project parameters:
-   * **Root Directory:** `frontend`
-   * **Framework Preset:** `Vite`
-   * **Environment Variables:** *(Leave completely empty!)*
-3. Click **Deploy**. Your pixel kingdom is live!
