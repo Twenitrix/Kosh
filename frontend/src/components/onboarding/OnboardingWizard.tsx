@@ -14,8 +14,14 @@ import {
 } from 'lucide-react';
 import { useOnboardingStore, OnboardingStep } from '../../store/onboardingStore.js';
 import { useAuthStore } from '../../store/authStore.js';
-import { DEFAULT_AVATARS } from 'shared';
 import GoldCoin from '../dashboard/GoldCoin.js';
+
+const DEFAULT_AVATARS = [
+  { id: 'avatar_king', name: 'Sovereign Ruler', icon: 'Crown' },
+  { id: 'avatar_knight', name: 'Royal Guard', icon: 'Shield' },
+  { id: 'avatar_wizard', name: 'Grand Mage', icon: 'Wand2' },
+  { id: 'avatar_merchant', name: 'Guild Master', icon: 'Coins' }
+];
 
 const avatarIcons: Record<string, any> = {
   avatar_king: Crown,
@@ -371,7 +377,7 @@ export default function OnboardingWizard({ onTourStart, onFinishWithoutTour }: O
                 <p className="text-[10px] text-brand-ivory/60 mb-6">Select your character card to represent you in the realm.</p>
 
                 <div className="grid grid-cols-2 gap-4">
-                  {DEFAULT_AVATARS.map((av) => {
+                  {DEFAULT_AVATARS.map((av: { id: string; name: string; icon: string }) => {
                     const Icon = avatarIcons[av.id] || Crown;
                     const isSelected = avatarId === av.id;
                     return (

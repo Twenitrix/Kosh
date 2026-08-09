@@ -1,8 +1,22 @@
 import { useState } from 'react';
 import { Plus, Trash2, Calendar } from 'lucide-react';
 import { api } from '../../services/api.js';
-import { TRANSACTION_CATEGORIES } from 'shared';
 import GoldCoin from './GoldCoin.js';
+
+const TRANSACTION_CATEGORIES = {
+  INCOME: ['Salary', 'Freelance', 'Allowance', 'Investment', 'Other_Income'],
+  EXPENSE: [
+    'Food_Dining',
+    'Shopping',
+    'Transport',
+    'Entertainment',
+    'Bills_Utilities',
+    'Rent_Housing',
+    'Education',
+    'Healthcare',
+    'Other_Expense'
+  ]
+};
 
 interface TransactionPanelProps {
   transactions: any[];
@@ -128,12 +142,12 @@ export default function TransactionPanel({ transactions, onTransactionLogged }: 
                 className="pixel-input w-full text-xs font-mono"
               >
                 {type === 'INCOME'
-                  ? TRANSACTION_CATEGORIES.INCOME.map((cat) => (
+                  ? TRANSACTION_CATEGORIES.INCOME.map((cat: string) => (
                       <option key={cat} value={cat}>
                         {cat.replace('_', ' ')}
                       </option>
                     ))
-                  : TRANSACTION_CATEGORIES.EXPENSE.map((cat) => (
+                  : TRANSACTION_CATEGORIES.EXPENSE.map((cat: string) => (
                       <option key={cat} value={cat}>
                         {cat.replace('_', ' ')}
                       </option>
